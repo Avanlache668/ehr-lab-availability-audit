@@ -30,3 +30,17 @@ cmp equal-window-results.json .rerun/equal-window.json
 The public demo audit uses a fixed cohort of 245 recorded admissions lasting at least 24 hours. It counts laboratory rows at each cutoff, not unique tests, model features, or patients. Both the cumulative and final-two-hour checks use closed event windows. Among valid pairs, a row is flagged when recorded source storage is strictly after the cutoff; missing and inverted times are reported separately.
 
 The demonstration data do not show when a downstream model could read a particular result version. Added lags and the synthetic replay are scenarios. These outputs do not estimate performance in practice or clinical outcomes. Equal-length windows do not make the contributing admissions or tests identical.
+
+## Comparing cumulative and equal-length windows
+
+These counts are taken from [`baseline-results.json`](baseline-results.json) and [`equal-window-results.json`](equal-window-results.json). The numerator is the number of valid timestamp pairs whose recorded storage time falls strictly after the cutoff. The denominator is the number of valid pairs in that window.
+
+| Hours after admission | Cumulative window: late / valid | Final two hours: late / valid | Admissions with candidate rows in final two hours |
+| --- | ---: | ---: | ---: |
+| 6 | 990/5,275 (18.77%) | 781/1,761 (44.35%) | 77 |
+| 12 | 1,034/9,863 (10.48%) | 837/1,347 (62.14%) | 71 |
+| 24 | 488/15,346 (3.18%) | 377/693 (54.40%) | 41 |
+
+The observed ordering depends on which records are eligible: the cumulative fraction is highest at 6 hours, while the final-two-hour fraction is highest at 12 hours. The equal-length windows hold the lookback duration fixed, but the contributing admissions and records still differ. The contrast does not establish a timing trend in the same records or an effect of elapsed time. It says nothing about when a downstream model received the result.
+
+A follow-up could compare admissions that contribute valid pairs to all three windows and standardize by test type if feasible. Neither check is included in the current results, and neither would establish causality. To check the published percentages without using any row-level records, divide the late count by the valid-pair count in each JSON file. For example, the 6-hour equal-length window has `781 / 1761 = 0.44349801249290177`. The [verification log](verification.txt) describes the separate source-data reruns.
