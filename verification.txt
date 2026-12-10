@@ -1,0 +1,4 @@
+Independent SQL matches 36 aggregate counts across 6, 12 and 24 hours.
+Matched 27 aggregate counts across the three equal windows.
+Input hashes and 24 h baseline (488/15,346) unchanged.
+Both Python outputs matched their reference JSON byte for byte on two runs.

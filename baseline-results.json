@@ -1,0 +1,179 @@
+{
+  "conformance": {
+    "asof_assertions": 7,
+    "grid_cases": 36,
+    "refinement_cases": 43
+  },
+  "mimic_demo": {
+    "eligible_admissions": 245,
+    "eligible_subjects": 100,
+    "lab_rows_linked_to_eligible": 78533,
+    "missing_charttime_on_eligible": 0,
+    "results": {
+      "6": {
+        "assumed_fixed_lag_late": {
+          "0": 990,
+          "15": 1228,
+          "60": 1898,
+          "240": 4423
+        },
+        "candidate_rows": 5311,
+        "encounters": 144,
+        "inconsistent": 0,
+        "lag_median_minutes": 54.0,
+        "lag_p90_minutes": 128.0,
+        "missing_storetime": 36,
+        "proxy_late": 990,
+        "proxy_late_encounters": 79,
+        "proxy_on_time": 4285,
+        "subjects": 85,
+        "valid_pair": 5275
+      },
+      "12": {
+        "assumed_fixed_lag_late": {
+          "0": 1034,
+          "15": 1193,
+          "60": 1783,
+          "240": 3996
+        },
+        "candidate_rows": 9915,
+        "encounters": 201,
+        "inconsistent": 0,
+        "lag_median_minutes": 59.0,
+        "lag_p90_minutes": 134.0,
+        "missing_storetime": 52,
+        "proxy_late": 1034,
+        "proxy_late_encounters": 87,
+        "proxy_on_time": 8829,
+        "subjects": 96,
+        "valid_pair": 9863
+      },
+      "24": {
+        "assumed_fixed_lag_late": {
+          "0": 488,
+          "15": 558,
+          "60": 793,
+          "240": 2114
+        },
+        "candidate_rows": 15418,
+        "encounters": 227,
+        "inconsistent": 0,
+        "lag_median_minutes": 60.0,
+        "lag_p90_minutes": 137.0,
+        "missing_storetime": 72,
+        "proxy_late": 488,
+        "proxy_late_encounters": 49,
+        "proxy_on_time": 14858,
+        "subjects": 100,
+        "valid_pair": 15346
+      }
+    },
+    "sha256": {
+      "admissions.csv.gz": "910b9f160ffdf1e08ea673585393f347c773ccc87d66875c627584a903ae8493",
+      "labevents.csv.gz": "d51a4cf1ea63245abe7d544b0d50a928e9ee2ec5eb9a5ce85500aed0bd6c6dfc"
+    },
+    "total_admissions": 275,
+    "total_lab_rows": 107727
+  },
+  "synthetic": {
+    "backlog": {
+      "bounds": {
+        "late": 668,
+        "on_time": 504,
+        "uncertain": 828
+      },
+      "n": 2000,
+      "policies": {
+        "bounded_asof": {
+          "auroc": 0.6781924979745221,
+          "late_selected": 0,
+          "latest_selected": 504
+        },
+        "event_only": {
+          "auroc": 0.7579370722793953,
+          "late_selected": 1063,
+          "latest_selected": 2000
+        },
+        "oracle": {
+          "auroc": 0.695880953612246,
+          "late_selected": 0,
+          "latest_selected": 937
+        },
+        "release_only": {
+          "auroc": 0.746627794728586,
+          "late_selected": 881,
+          "latest_selected": 1818
+        }
+      },
+      "positives": 732,
+      "receipt_missing_probability": 0.45,
+      "transfer_mean_minutes": 200
+    },
+    "fast": {
+      "bounds": {
+        "late": 228,
+        "on_time": 1683,
+        "uncertain": 89
+      },
+      "n": 2000,
+      "policies": {
+        "bounded_asof": {
+          "auroc": 0.724469180648089,
+          "late_selected": 0,
+          "latest_selected": 1683
+        },
+        "event_only": {
+          "auroc": 0.7469411265836372,
+          "late_selected": 229,
+          "latest_selected": 2000
+        },
+        "oracle": {
+          "auroc": 0.7323771375980258,
+          "late_selected": 0,
+          "latest_selected": 1771
+        },
+        "release_only": {
+          "auroc": 0.7387302845737982,
+          "late_selected": 44,
+          "latest_selected": 1815
+        }
+      },
+      "positives": 757,
+      "receipt_missing_probability": 0.05,
+      "transfer_mean_minutes": 10
+    },
+    "queued": {
+      "bounds": {
+        "late": 536,
+        "on_time": 1116,
+        "uncertain": 348
+      },
+      "n": 2000,
+      "policies": {
+        "bounded_asof": {
+          "auroc": 0.6936565753716948,
+          "late_selected": 0,
+          "latest_selected": 1116
+        },
+        "event_only": {
+          "auroc": 0.7461232942440519,
+          "late_selected": 610,
+          "latest_selected": 2000
+        },
+        "oracle": {
+          "auroc": 0.706817391643407,
+          "late_selected": 0,
+          "latest_selected": 1390
+        },
+        "release_only": {
+          "auroc": 0.7392206621891081,
+          "late_selected": 425,
+          "latest_selected": 1815
+        }
+      },
+      "positives": 723,
+      "receipt_missing_probability": 0.2,
+      "transfer_mean_minutes": 80
+    }
+  }
+}

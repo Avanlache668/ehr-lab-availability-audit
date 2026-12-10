@@ -1,0 +1,50 @@
+{
+  "boundaries": "closed on both ends; late if storetime > cutoff",
+  "eligible_admissions": 245,
+  "eligible_patients": 100,
+  "results": {
+    "6": {
+      "admissions_with_candidates": 77,
+      "admissions_with_late_rows": 47,
+      "candidate_rows": 1765,
+      "late_fraction_valid": 0.44349801249290177,
+      "missing_storetime": 4,
+      "patients_with_candidates": 59,
+      "stored_after_cutoff": 781,
+      "stored_at_or_before_cutoff": 980,
+      "storetime_before_charttime": 0,
+      "valid_pairs": 1761
+    },
+    "12": {
+      "admissions_with_candidates": 71,
+      "admissions_with_late_rows": 51,
+      "candidate_rows": 1355,
+      "late_fraction_valid": 0.621380846325167,
+      "missing_storetime": 8,
+      "patients_with_candidates": 55,
+      "stored_after_cutoff": 837,
+      "stored_at_or_before_cutoff": 510,
+      "storetime_before_charttime": 0,
+      "valid_pairs": 1347
+    },
+    "24": {
+      "admissions_with_candidates": 41,
+      "admissions_with_late_rows": 23,
+      "candidate_rows": 694,
+      "late_fraction_valid": 0.5440115440115441,
+      "missing_storetime": 1,
+      "patients_with_candidates": 31,
+      "stored_after_cutoff": 377,
+      "stored_at_or_before_cutoff": 316,
+      "storetime_before_charttime": 0,
+      "valid_pairs": 693
+    }
+  },
+  "sha256": {
+    "admissions.csv.gz": "910b9f160ffdf1e08ea673585393f347c773ccc87d66875c627584a903ae8493",
+    "labevents.csv.gz": "d51a4cf1ea63245abe7d544b0d50a928e9ee2ec5eb9a5ce85500aed0bd6c6dfc"
+  },
+  "source": "MIMIC-IV Clinical Database Demo v2.2",
+  "synthetic_edge_tests": 8,
+  "window_seconds": 7200
+}
